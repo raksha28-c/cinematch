@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CineMatch | Discover Your Next Movie</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+
+<section id="loginPage" class="login-page">
+
+<div class="login-left">
+
+    <div class="login-brand">
+        CINE<span>MATCH</span>
+    </div>
+
+    <div class="login-content">
+
+        <p class="eyebrow">YOUR PERSONAL MOVIE COMPANION</p>
+
+        <h1>Every movie has a story.<br>
+            <span>Find yours.</span>
+        </h1>
+
+        <p>
+            Discover films that match your taste,
+            explore new stories and find your next
+            favourite movie with CineMatch.
+        </p>
+
+    </div>
+
+    <div class="login-footer">
+        A world of stories, curated for you.
+    </div>
+
+</div>
+
+
+<div class="login-right">
+
+    <div class="login-box">
+
+        <div class="mobile-logo">
+            CINE<span>MATCH</span>
+        </div>
+
+        <p class="eyebrow">WELCOME BACK</p>
+
+        <h2>Sign in to CineMatch</h2>
+
+        <p class="login-subtitle">
+            Your next favourite movie is waiting.
+        </p>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" class="login-btn">
+                Sign In
+            </button>
+
+        </form>
+
+        <p class="login-note">
+            Welcome to your personal movie discovery experience.
+        </p>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- ================= MAIN WEBSITE ================= -->
+
+<div id="mainWebsite" style="display:none;">
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="logo">
+        CINE<span>MATCH</span>
+    </div>
+
+    <nav>
+
+        <a href="#home">Home</a>
+
+        <a href="#quiz">Preference Quiz</a>
+
+        <a href="#recommendations">Recommendations</a>
+
+        <a href="#search">Explore Movies</a>
+
+    </nav>
+
+    <button class="logout-btn" onclick="logout()">
+        Sign Out
+    </button>
+
+</header>
+
+
+<!-- HOME -->
+
+<section id="home" class="hero">
+
+    <div class="hero-content">
+
+        <p class="eyebrow">
+            YOUR PERSONAL MOVIE DISCOVERY PLATFORM
+        </p>
+
+        <h1>
+            Movies that match<br>
+            <span>your kind of story.</span>
+        </h1>
+
+        <p class="hero-description">
+
+            Not sure what to watch tonight?
+
+            Tell us what you love, explore new
+            possibilities and discover movies
+            that feel just right for you.
+
+        </p>
+
+        <button class="primary-btn"
+            onclick="scrollToSection('quiz')">
+
+            Discover Your Match →
+
+        </button>
+
+        <button class="outline-btn"
+            onclick="scrollToSection('search')">
+
+            Explore Movies
+
+        </button>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="visual-circle"></div>
+
+        <div class="floating-card card-one">
+            <span>✦</span>
+            <p>Discover</p>
+        </div>
+
+        <div class="floating-card card-two">
+            <span>▶</span>
+            <p>Explore</p>
+        </div>
+
+        <div class="floating-card card-three">
+            <span>♡</span>
+            <p>Enjoy</p>
+        </div>
+
+        <div class="hero-center">
+            C
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features">
+
+    <div class="section-heading">
+
+        <p class="eyebrow">THE CINEMATIC EXPERIENCE</p>
+
+        <h2>Discover more than <span>just movies.</span></h2>
+
+        <p>Everything you need to find your next favourite film.</p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">✦</div>
+
+            <h3>Personalized Quiz</h3>
+
+            <p>
+                Tell us about your interests and
+                discover movies that match your taste.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">◈</div>
+
+            <h3>Smart Recommendations</h3>
+
+            <p>
+                Explore movie suggestions based
+                on your personal preferences.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">⌕</div>
+
+            <h3>Easy Movie Search</h3>
+
+            <p>
+                Find movies effortlessly with
+                our simple search experience.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">❖</div>
+
+            <h3>Similar Movies</h3>
+
+            <p>
+                Discover more films related
+                to the movies you already love.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- QUIZ -->
+
+<section id="quiz" class="quiz-section">
+
+    <div class="section-heading">
+
+        <p class="eyebrow">LET'S GET TO KNOW YOU</p>
+
+        <h2>What do you <span>love watching?</span></h2>
+
+        <p>
+            Answer a few questions to help us understand your preferences.
+        </p>
+
+    </div>
+
+
+    <div class="quiz-container">
+
+        <div class="quiz-top">
+
+            <span>YOUR MOVIE PROFILE</span>
+
+            <span>05 QUESTIONS</span>
+
+        </div>
+
+
+        <form id="preferenceForm">
+
+
+            <div class="question">
+
+                <h3>01. What are your favourite movie genres?</h3>
+
+                <p>Select all that interest you.</p>
+
+                <div class="option-grid">
+
+                    <label class="option">
+                        <input type="checkbox" name="genre" value="Action">
+                        <span>Action</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" name="genre" value="Comedy">
+                        <span>Comedy</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" name="genre" value="Romance">
+                        <span>Romance</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" name="genre" value="Thriller">
+                        <span>Thriller</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" name="genre" value="Horror">
+                        <span>Horror</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" name="genre" value="Sci-Fi">
+                        <span>Sci-Fi</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" name="genre" value="Drama">
+                        <span>Drama</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="checkbox" name="genre" value="Mystery">
+                        <span>Mystery</span>
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <div class="question">
+
+                <h3>02. Which movie language do you prefer?</h3>
+
+                <select name="language" required>
+
+                    <option value="">Choose a language</option>
+
+                    <option>Kannada</option>
+                    <option>English</option>
+                    <option>Hindi</option>
+                    <option>Tamil</option>
+                    <option>Telugu</option>
+                    <option>Malayalam</option>
+                    <option>Any Language</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="question">
+
+                <h3>03. What kind of movie experience do you enjoy?</h3>
+
+                <div class="option-grid">
+
+                    <label class="option">
+                        <input type="radio" name="mood" value="Feel Good" required>
+                        <span>Feel Good</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="mood" value="Suspense">
+                        <span>Suspense</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="mood" value="Emotional">
+                        <span>Emotional</span>
+                    </label>
+
+                    <label class="option">
+                        <input type="radio" name="mood" value="Exciting">
+                        <span>Exciting</span>
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <div class="question">
+
+                <h3>04. What is your preferred movie duration?</h3>
+
+                <select name="duration" required>
+
+                    <option value="">Choose duration</option>
+
+                    <option>Below 2 hours</option>
+                    <option>2–3 hours</option>
+                    <option>Above 3 hours</option>
+                    <option>No Preference</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="question">
+
+                <h3>05. What matters most to you in a movie?</h3>
+
+                <select name="priority" required>
+
+                    <option value="">Choose your preference</option>
+
+                    <option>Storyline</option>
+                    <option>Acting</option>
+                    <option>Visual Effects</option>
+                    <option>Direction</option>
+                    <option>Music</option>
+
+                </select>
+
+            </div>
+
+
+            <button type="submit" class="primary-btn submit-btn">
+
+                Find My Recommendations →
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- RECOMMENDATIONS -->
+
+<section id="recommendations" class="recommendation-section">
+
+    <div class="section-heading">
+
+        <p class="eyebrow">CURATED FOR YOUR TASTE</p>
+
+        <h2>Your Movie <span>Recommendations</span></h2>
+
+        <p>Stories selected according to your preferences.</p>
+
+    </div>
+
+
+    <div id="recommendationResults" class="movie-grid">
+
+        <div class="empty-state">
+
+            <div>✦</div>
+
+            <h3>Your recommendations await.</h3>
+
+            <p>Complete the preference quiz to discover your movies.</p>
+
+            <button class="primary-btn"
+                onclick="scrollToSection('quiz')">
+
+                Take Preference Quiz
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH -->
+
+<section id="search" class="search-section">
+
+    <div class="section-heading">
+
+        <p class="eyebrow">EXPLORE THE COLLECTION</p>
+
+        <h2>Find Your Next <span>Favourite</span></h2>
+
+        <p>Search for a movie and explore its details.</p>
+
+    </div>
+
+
+    <div class="search-box">
+
+        <span>⌕</span>
+
+        <input
+            type="text"
+            id="movieSearch"
+            list="movieSuggestions"
+            placeholder="Search for a movie..."
+        >
+
+        <datalist id="movieSuggestions">
+            <!-- Backend movie suggestions will be connected here -->
+        </datalist>
+
+        <button onclick="searchMovie()">
+
+            Search
+
+        </button>
+
+    </div>
+
+
+    <div id="searchResults" class="movie-grid">
+
+        <div class="empty-state">
+
+            <div>⌕</div>
+
+            <h3>Looking for something?</h3>
+
+            <p>Search for your favourite movie here.</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MOVIE DETAILS -->
+
+<section id="movieDetails" class="details-section">
+
+    <div class="section-heading">
+
+        <p class="eyebrow">GET TO KNOW THE STORY</p>
+
+        <h2>Movie <span>Details</span></h2>
+
+    </div>
+
+
+    <div id="detailsContent" class="details-container">
+
+        <div class="empty-state">
+
+            <div>🎬</div>
+
+            <h3>Select a movie to explore its details.</h3>
+
+        </div>
+
+    </div>
+
+
+    <div class="section-heading similar-title">
+
+        <h2>More Like <span>This</span></h2>
+
+        <p>Discover similar movies you might enjoy.</p>
+
+    </div>
+
+
+    <div id="similarMovies" class="movie-grid">
+
+        <p class="empty-message">
+            Similar movies will appear here.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="logo">
+        CINE<span>MATCH</span>
+    </div>
+
+    <p>Every story deserves to be discovered.</p>
+
+    <p class="copyright">
+        © 2026 CineMatch | All Rights Reserved
+    </p>
+
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
