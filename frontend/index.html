@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMatch — Smart Movie Recommendations</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section id="loginPage" class="login-page">
+    <div class="login-left">
+      <div class="login-brand">CINE<span>MATCH</span></div>
+      <div class="login-content">
+        <p class="eyebrow">AI CINEMA DISCOVERY</p>
+        <h1>Find movies that fit your <span>exact mood</span></h1>
+        <p>Take a quick preference quiz, explore curated recommendations, and watch trailers right inside CineMatch.</p>
+      </div>
+      <p class="login-footer">CineMatch Discovery Studio</p>
+    </div>
+
+    <div class="login-right">
+      <div class="login-box">
+        <div class="login-top-row">
+          <div class="mobile-logo">CINE<span>MATCH</span></div>
+          <button type="button" class="theme-toggle-btn" onclick="toggleTheme()">☀ Light Mode</button>
+        </div>
+        <h2>Welcome back</h2>
+        <p class="login-subtitle">Sign in to continue to your recommendations.</p>
+
+        <form id="loginForm">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com" required />
+
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="••••••••" required />
+
+          <button type="submit" class="login-btn">Sign In</button>
+        </form>
+        <p class="login-note">Demo sign-in enabled for local testing.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="mainWebsite" style="display: none;">
+    <header class="navbar">
+      <div class="logo">CINE<span>MATCH</span></div>
+      <nav>
+        <a href="#home" onclick="scrollToSection('home')">Home</a>
+        <a href="#quiz" onclick="scrollToSection('quiz')">Quiz</a>
+        <a href="#recommendations" onclick="scrollToSection('recommendations')">Recommendations</a>
+        <a href="#search" onclick="scrollToSection('search')">Search</a>
+        <a href="#movieDetails" onclick="scrollToSection('movieDetails')">Watch &amp; Details</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle-btn" onclick="toggleTheme()">☀ Light Mode</button>
+        <button type="button" class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </header>
+
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">CURATED FILM ENGINE</p>
+        <h1>Watch something <span>unforgettable</span> tonight</h1>
+        <p class="hero-description">
+          Discover movies by mood, take a quick taste quiz, and stream official trailers directly inside the details player.
+        </p>
+        <button type="button" class="primary-btn" onclick="scrollToSection('quiz')">Take Taste Quiz</button>
+        <button type="button" class="outline-btn" onclick="scrollToSection('search')">Browse &amp; Watch</button>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-circle"></div>
+        <div class="hero-center">CM</div>
+        <div class="floating-card card-one">
+          <span>★ 8.8</span>
+          <p>Top Rated</p>
+        </div>
+        <div class="floating-card card-two">
+          <span>▶ Watch</span>
+          <p>In-App Player</p>
+        </div>
+        <div class="floating-card card-three">
+          <span>✦ Curated</span>
+          <p>Smart Picks</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="quiz-section">
+      <div class="section-heading">
+        <h2>Your <span>Taste Quiz</span></h2>
+        <p>Select your preferences and generate recommendations</p>
+      </div>
+
+      <form id="preferenceForm" class="quiz-container">
+        <div class="quiz-top">
+          <span>STEP 01 • PREFERENCES</span>
+          <span>INSTANT MATCH</span>
+        </div>
+
+        <div class="question">
+          <h3>Preferred Genres</h3>
+          <p>Choose one or more genres</p>
+          <div class="option-grid">
+            <label class="option"><input type="checkbox" name="genre" value="Action" /><span>Action</span></label>
+            <label class="option"><input type="checkbox" name="genre" value="Thriller" /><span>Thriller</span></label>
+            <label class="option"><input type="checkbox" name="genre" value="Sci-Fi" /><span>Sci-Fi</span></label>
+            <label class="option"><input type="checkbox" name="genre" value="Comedy" /><span>Comedy</span></label>
+            <label class="option"><input type="checkbox" name="genre" value="Romance" /><span>Romance</span></label>
+            <label class="option"><input type="checkbox" name="genre" value="Drama" /><span>Drama</span></label>
+            <label class="option"><input type="checkbox" name="genre" value="Horror" /><span>Horror</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <h3>Language</h3>
+          <p>Select your preferred audio language</p>
+          <select name="language">
+            <option value="Any Language">Any Language</option>
+            <option value="English">English</option>
+            <option value="Kannada">Kannada</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Tamil">Tamil</option>
+            <option value="Telugu">Telugu</option>
+            <option value="Malayalam">Malayalam</option>
+          </select>
+        </div>
+
+        <div class="question">
+          <h3>Current Mood</h3>
+          <p>What vibe are you in for?</p>
+          <div class="option-grid">
+            <label class="option"><input type="radio" name="mood" value="Exciting" checked /><span>Exciting</span></label>
+            <label class="option"><input type="radio" name="mood" value="Suspense" /><span>Suspense</span></label>
+            <label class="option"><input type="radio" name="mood" value="Emotional" /><span>Emotional</span></label>
+            <label class="option"><input type="radio" name="mood" value="Feel Good" /><span>Feel Good</span></label>
+          </div>
+        </div>
+
+        <div class="question">
+          <h3>Duration</h3>
+          <p>How much time do you have?</p>
+          <select name="duration">
+            <option value="No Preference">No Preference</option>
+            <option value="Below 2 hours">Below 2 hours</option>
+            <option value="2-3 hours">2-3 hours</option>
+            <option value="Above 3 hours">Above 3 hours</option>
+          </select>
+        </div>
+
+        <button type="submit" class="primary-btn submit-btn">Get Recommendations</button>
+      </form>
+    </section>
+
+    <section id="recommendations" class="recommendation-section">
+      <div class="section-heading">
+        <h2>Recommended <span>For You</span></h2>
+        <p>Click Watch Here on any movie card to play and view details</p>
+      </div>
+      <div id="recommendationResults" class="movie-grid">
+        <p class="empty-message">Submit the Taste Quiz above to see personalized movie recommendations.</p>
+      </div>
+    </section>
+
+    <section id="search" class="search-section">
+      <div class="section-heading">
+        <h2>Search &amp; <span>Watch Catalog</span></h2>
+        <p>Search by title, genre, language, or click any movie to watch</p>
+      </div>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input id="movieSearch" list="movieSuggestions" type="text" placeholder="Type a movie name, genre, or language..." />
+        <datalist id="movieSuggestions"></datalist>
+        <button type="button" onclick="searchMovie()">Search</button>
+      </div>
+
+      <div id="searchResults" class="movie-grid"></div>
+    </section>
+
+    <section id="movieDetails" class="details-section">
+      <div class="section-heading">
+        <h2>Watch &amp; <span>Movie Details</span></h2>
+        <p>Stream right here or open on YouTube and explore similar recommendations</p>
+      </div>
+
+      <div id="detailsContent" class="details-container">
+        <div class="empty-state">
+          <div>▶</div>
+          <h3>No movie selected yet</h3>
+          <p>Click "Watch Here" on any movie card to play its video and view details.</p>
+          <button type="button" class="outline-btn" onclick="scrollToSection('search')">Browse Movies</button>
+        </div>
+      </div>
+
+      <h3 class="similar-title">Similar Movies</h3>
+      <div id="similarMovies" class="movie-grid">
+        <p class="empty-message">Similar movies will appear here once you select a movie.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="logo">CINE<span>MATCH</span></div>
+      <p>Smart movie discovery &amp; streaming previews powered by FastAPI.</p>
+      <p class="copyright">© 2026 CineMatch. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
